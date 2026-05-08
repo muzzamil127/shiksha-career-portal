@@ -1,0 +1,62 @@
+Options -Indexes
+Options -MultiViews
+
+# Default document
+DirectoryIndex index.php
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect config directory
+<FilesMatch "^(config|includes)/">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Block direct access to PHP includes
+<FilesMatch "^(db|auth|functions|sidebar)\.php$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Prevent access to dot files
+<FilesMatch "^\.(htaccess|htpasswd|env|git)">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# PHP error reporting — disable on production
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
+# Enable URL rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Redirect /login to login.php
+    RewriteRule ^login$ /login.php [L,R=301]
+    RewriteRule ^register$ /register.php [L,R=301]
+    RewriteRule ^logout$ /logout.php [L,R=301]
+</IfModule>
+
+# Compress assets
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/css text/javascript application/javascript text/html
+</IfModule>
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg  "access plus 1 month"
+    ExpiresByType image/png  "access plus 1 month"
+    ExpiresByType text/css   "access plus 1 week"
+    ExpiresByType text/javascript "access plus 1 week"
+</IfModule>

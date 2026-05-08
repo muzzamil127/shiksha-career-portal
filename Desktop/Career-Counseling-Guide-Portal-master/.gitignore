@@ -1,0 +1,25 @@
+# Environment & config overrides
+.env
+config/config.local.php
+
+# Uploads (don't commit user-uploaded files)
+uploads/resources/*.pdf
+uploads/resources/*.doc*
+uploads/resources/*.ppt*
+!uploads/resources/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+error_log
+
+# Setup script — delete after use
+setup.php
